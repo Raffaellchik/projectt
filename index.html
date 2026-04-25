@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Кофе и подросток - что нужно знать</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #e8dcc8 0%, #d6c8b4 100%);
+            color: #2c2418;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Шапка */
+        .header {
+            text-align: center;
+            padding: 45px 25px;
+            background: linear-gradient(135deg, #6b4c3a 0%, #4a3324 100%);
+            color: #fef5e8;
+            border-radius: 32px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .header h1 {
+            font-size: 2.3em;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.92;
+        }
+
+        /* Карточки (блоки) */
+        .card {
+            background: rgba(255, 248, 235, 0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255,245,225,0.8);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+
+        .card h2 {
+            color: #6b4c3a;
+            font-size: 1.7em;
+            margin-bottom: 18px;
+            border-left: 6px solid #c7a46b;
+            padding-left: 18px;
+        }
+
+        .card h3 {
+            color: #8b6b4a;
+            margin: 18px 0 12px 0;
+            font-size: 1.2em;
+        }
+
+        /* Таблица норм */
+        .norm-table {
+            background: #f5efe5;
+            border-radius: 20px;
+            padding: 18px;
+            margin: 15px 0;
+        }
+
+        .norm-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0d4c4;
+            font-size: 1.02em;
+        }
+
+        .norm-item:last-child {
+            border-bottom: none;
+        }
+
+        .norm-title {
+            font-weight: bold;
+            color: #6b4c3a;
+        }
+
+        /* Цветные блоки */
+        .danger {
+            background: rgba(245, 220, 215, 0.95);
+            border-left: 6px solid #c73b2a;
+        }
+
+        .warning {
+            background: rgba(255, 245, 220, 0.95);
+            border-left: 6px solid #e6a017;
+        }
+
+        .good {
+            background: rgba(225, 240, 220, 0.95);
+            border-left: 6px solid #4c8b3c;
+        }
+
+        /* Результаты опроса (статистика проекта) */
+        .stat {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 120px;
+            background: #efe2d2;
+            border-radius: 24px;
+            padding: 16px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.02);
+        }
+
+        .stat-number {
+            font-size: 2.1em;
+            font-weight: bold;
+            color: #6b4c3a;
+        }
+
+        /* ===== ОПРОСНИК ===== */
+        .quiz-card {
+            background: rgba(245, 235, 220, 0.98);
+            border-radius: 32px;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 2px solid #d4bc9a;
+        }
+
+        .quiz-card h2 {
+            border-left-color: #b8860b;
+        }
+
+        .quiz-question {
+            margin-bottom: 28px;
+            padding: 12px;
+            background: rgba(255, 250, 240, 0.8);
+            border-radius: 20px;
+        }
+
+        .quiz-question p {
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 1.05em;
+            color: #4a3324;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 40px;
+            background: #fffaf2;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .quiz-option:hover {
+            background: #f0e4d4;
+        }
+
+        .quiz-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: #6b4c3a;
+            cursor: pointer;
+        }
+
+        .quiz-option label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .quiz-btn {
+            background: #6b4c3a;
+            color: #fef5e8;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 1.05em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .quiz-btn:hover {
+            background: #4a3324;
+            transform: scale(1.01);
+        }
+
+        .quiz-result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 24px;
+            display: none;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .result-bad {
+            background: #f5ddd8;
+            border-left: 6px solid #c73b2a;
+            color: #5a2a1a;
+        }
+
+        .result-mid {
+            background: #fff0da;
+            border-left: 6px solid #e6a017;
+            color: #5a4010;
+        }
+
+        .result-good {
+            background: #ddecd8;
+            border-left: 6px solid #4c8b3c;
+            color: #2a4a1a;
+        }
+
+        .reset-btn {
+            background: #c7a46b;
+            color: #2c2418;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-size: 0.9em;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #b8925a;
+        }
+
+        /* Подвал */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #5c4a38;
+            font-size: 0.9em;
+            border-top: 1px solid #c8b694;
+            margin-top: 30px;
+            background: rgba(255,245,225,0.6);
+            border-radius: 24px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.6em; }
+            .card h2 { font-size: 1.4em; }
+            .container { padding: 15px; }
+            .stat { flex-direction: column; }
+            .quiz-question p { font-size: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <h1>☕ Кофе и подросток</h1>
+            <p>Что нужно знать, чтобы бодрость не вредила здоровью</p>
+        </div>
+
+        <!-- Блок 1. Как действует кофеин -->
+        <div class="card">
+            <h2>⚡ Как действует кофеин</h2>
+            <p>Кофеин <strong>не даёт энергию</strong> - он просто блокирует сигналы усталости в мозге. Вы чувствуете бодрость, но усталость никуда не девается. Когда кофеин перестаёт работать, она возвращается, и часто - с большей силой.</p>
+            <div class="norm-table">
+                <div class="norm-item">⏱️ Действует через 30–60 минут</div>
+                <div class="norm-item">🕐 У подростков выводится до 10 часов (у взрослых - 4–5 часов)</div>
+                <div class="norm-item">🧠 Вызывает временный выброс дофамина - отсюда «хорошее настроение»</div>
+            </div>
+        </div>
+
+        <!-- Блок 2. Нормы безопасности -->
+        <div class="card">
+            <h2>📏 Нормы безопасного употребления</h2>
+            <div class="norm-table">
+                <div class="norm-item"><span class="norm-title">Подросткам (14–17 лет):</span> не более 1 чашки кофе в день</div>
+                <div class="norm-item"><span class="norm-title">Максимальная доза кофеина:</span> около 100 мг</div>
+                <div class="norm-item"><span class="norm-title">Энергетики:</span> лучше исключить полностью. В одной банке - 2–3 чашки кофе + куча сахара</div>
+                <div class="norm-item"><span class="norm-title">Кофеин в чае:</span> есть, но меньше (50–70 мг на чашку)</div>
+            </div>
+        </div>
+
+        <!-- Блок 3. Когда НЕЛЬЗЯ пить кофе -->
+        <div class="card warning">
+            <h2>🚫 Когда нельзя пить кофе</h2>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+                <li>🍽️ <strong>На голодный желудок</strong> - раздражает слизистую, может вызвать гастрит</li>
+                <li>⏰ <strong>После 16:00</strong> - помешает уснуть вечером</li>
+                <li>❤️ <strong>При проблемах с сердцем</strong> - кофеин учащает пульс и повышает давление</li>
+                <li>😰 <strong>Если чувствуете тревогу</strong> - кофеин её усиливает</li>
+                <li>😴 <strong>Перед сном</strong> - даже за 4–5 часов до сна</li>
+            </ul>
+        </div>
+
+        <!-- Блок 4. Чем заменить кофе -->
+        <div class="card good">
+            <h2>🌿 Чем заменить кофе для бодрости</h2>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+                <li>😴 <strong>Полноценный сон</strong> - 8–9 часов работают лучше любой чашки кофе</li>
+                <li>🏃 <strong>Утренняя зарядка</strong> - 5–10 минут разгоняют кровь и бодрят надолго</li>
+                <li>🚿 <strong>Контрастный душ</strong> - отлично взбадривает без всякой химии</li>
+                <li>💧 <strong>Стакан воды с лимоном</strong> - часто усталость - это просто обезвоживание</li>
+                <li>🍵 <strong>Зелёный чай</strong> - кофеин есть, но меньше, плюс успокаивающий L-теанин</li>
+            </ul>
+        </div>
+
+        <!-- Блок 5. Признаки передозировки -->
+        <div class="card danger">
+            <h2>⚠️ Признаки передозировки кофеином</h2>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+                <li>💓 Сильно учащённое сердцебиение</li>
+                <li>🤢 Тошнота</li>
+                <li>😵 Головокружение</li>
+                <li>😰 Сильная тревога или паника</li>
+                <li>✋ Тремор (трясутся руки)</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Что делать?</strong> Перестать пить кофе, выпить воды, проветрить комнату. Если очень плохо - обратиться ко взрослому или врачу.</p>
+        </div>
+
+        <!-- ===== ОПРОСНИК (исправленный) ===== -->
+        <div class="quiz-card">
+            <h2>📋 Пройди тест: «Насколько безопасно ты пьёшь кофе?»</h2>
+            <p style="margin-bottom: 20px;">Ответь честно на 5 вопросов - я дам тебе персональную рекомендацию.</p>
+
+            <div id="quizContainer">
+                <!-- Вопрос 1 -->
+                <div class="quiz-question">
+                    <p>1️⃣ Как часто ты пьёшь кофе или энергетики?</p>
+                    <div class="quiz-option" onclick="document.getElementById('q1_1').click()">
+                        <input type="radio" name="q1" id="q1_1" value="3"> 
+                        <label for="q1_1">Каждый день (или почти каждый)</label>
+                    </div>
+                    <div class="quiz-option" onclick="document.getElementById('q1_2').click()">
+                        <input type="radio" name="q1" id="q1_2" value="2"> 
+                        <label for="q1_2">2–4 раза в неделю</label>
+                    </div>
+                    <div class="quiz-option" onclick="document.getElementById('q1_3').click()">
+                        <input type="radio" name="q1" id="q1_3" value="1"> 
+                        <label for="q1_3">Редко, пару раз в месяц</label>
+                    </div>
+                    <div class="quiz-option" onclick="document.getElementById('q1_4').click()">
+                        <input type="radio" name="q1" id="q1_4" value="0"> 
+                        <label for="q1_4">Вообще не пью</label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 2 -->
+                <div class="quiz-question">
+                    <p>2️⃣ Сколько чашек кофе (или банок энергетика) ты выпиваешь за раз?</p>
+                    <div class="quiz-option" onclick="document.getElementById('q2_1').click()">
+                        <input type="radio" name="q2" id="q2_1" value="3"> 
+                        <label for="q2_1">2 и больше</label>
+                    </div>
+                    <div class="quiz-option" onclick="document.getElementById('q2_2').click()">
+                        <input type="radio" name="q2" id="q2_2" value="1"> 
+                        <label for="q2_2">Ровно 1 чашку</label>
+                    </div>
+                    <div class="quiz-option" onclick="document.getElementById('q2_3').click()">
+                        <input type="radio" name="q2" id="q2_3" value="0"> 
+                        <label for="q2_3">Пью меньше чашки или не пью вообще</label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 3 -->
+                <div class="quiz-question">
+                    <p>3️⃣ В какое время дня ты обычно пьёшь кофе?</p>
+                    <div class="quiz-option" onclick="document.getElementById('q3_1').click()">
+                        <input type="radio" name="q3" id="q3_1" value="2"> 
+                        <label for="q3_1">Вечером (после 16:00)</label>
+                    </div>
+                    <div class="quiz-option" onclick="document.getElementById('q3_2').click()">
+                        <input type="radio" name="q3" id="q3_2" value="1"> 
+                        <label for="q3_2">Днём (12:00–16:00)</label>
+                    </div>
+                    <div class="quiz-option" onclick="document.getElementById('q3_3').click()">
+                        <input type="radio" name="q3" id="q3_3" value="0"> 
+                        <label for="q3_3">Только утром / не пью вообще</label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 4 -->
+                <div class="quiz-question">
+                    <p>4️⃣ Как ты чаще всего пьёшь кофе?</p>
+                    <div class="quiz-option" onclick="document.getElementById('q4_1').click()">
+                        <input type="radio" name="q4" id="q4_1" value="2"> 
+                        <label for="q4_1">На голодный желудок (до завтрака)</label>
+                    </div>
+                    <div class="quiz-option" onclick="document.getElementById('q4_2').click()">
+                        <input type="radio" name="q4" id="q4_2" value="1"> 
+                        <label for="q4_2">После еды</label>
+                    </div>
+                    <div class="quiz-option" onclick="document.getElementById('q4_3').click()">
+                        <input type="radio" name="q4" id="q4_3" value="0"> 
+                        <label for="q4_3">Не пью кофе</label>
+                    </div>
+                </div>
+
+                <!-- Вопрос 5 (исправленный и понятный) -->
+                <div class="quiz-question">
+                    <p>5️⃣ Бывают ли у тебя неприятные ощущения после кофе?</p>
+                    <div class="quiz-option" onclick="document.getElementById('q5_1').click()">
+                        <input type="radio" name="q5" id="q5_1" value="2"> 
+                        <label for="q5_1">Да, часто: сердце колотится, трудно заснуть, чувствую тревогу</label>
+                    </div>
+                    <div class="quiz-option" onclick="document.getElementById('q5_2').click()">
+                        <input type="radio" name="q5" id="q5_2" value="1"> 
+                        <label for="q5_2">Иногда бывает, но редко</label>
+                    </div>
+                    <div class="quiz-option" onclick="document.getElementById('q5_3').click()">
+                        <input type="radio" name="q5" id="q5_3" value="0"> 
+                        <label for="q5_3">Нет, чувствую себя нормально (или я не пью кофе)</label>
+                    </div>
+                </div>
+
+                <button class="quiz-btn" onclick="calculateQuizResult()">🎯 Узнать результат</button>
+                <div id="quizResult" class="quiz-result"></div>
+                <button class="reset-btn" onclick="resetQuiz()">⟳ Пройти тест заново</button>
+            </div>
+        </div>
+
+        <!-- Результаты опроса (из проекта) -->
+        <div class="card">
+            <h2>📊 Что показал мой опрос</h2>
+            <p>Я опросил 30 учеников 9–11 классов (14–17 лет). Вот что получилось:</p>
+            <div class="stat">
+                <div class="stat-item">
+                    <div class="stat-number">40%</div>
+                    <div>пьют кофе 2–3 раза в неделю</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">40%</div>
+                    <div>чувствуют учащённое сердцебиение</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">35%</div>
+                    <div>проблемы со сном после кофе</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">65%</div>
+                    <div>хотят знать больше о безопасности</div>
+                </div>
+            </div>
+            <p style="margin-top: 10px; font-style: italic;">Большинство пьют кофе ради бодрости, но многие не знают о рисках. Именно поэтому я и сделал эту страницу.</p>
+        </div>
+
+        <!-- Подвал -->
+        <div class="footer">
+            <p>Проектная работа Качан Валерия Дмитриевича, 10 «А» класс</p>
+            <p>МБОУ СОШ №116 им. П.И. Селезнева, г. Краснодар</p>
+            <p>2026 год</p>
+        </div>
+    </div>
+
+    <script>
+        // Функция для подсчёта результата опросника
+        function calculateQuizResult() {
+            let q1 = document.querySelector('input[name="q1"]:checked');
+            let q2 = document.querySelector('input[name="q2"]:checked');
+            let q3 = document.querySelector('input[name="q3"]:checked');
+            let q4 = document.querySelector('input[name="q4"]:checked');
+            let q5 = document.querySelector('input[name="q5"]:checked');
+
+            if (!q1 || !q2 || !q3 || !q4 || !q5) {
+                alert('Пожалуйста, ответь на все 5 вопросов, прежде чем узнать результат!');
+                return;
+            }
+
+            let total = parseInt(q1.value) + parseInt(q2.value) + parseInt(q3.value) + 
+                        parseInt(q4.value) + parseInt(q5.value);
+
+            let resultDiv = document.getElementById('quizResult');
+            let message = '';
+            let resultClass = '';
+
+            if (total >= 8) {
+                resultClass = 'result-bad';
+                message = '🔴 <strong>Высокий риск!</strong> Ты пьёшь кофе слишком часто и/или в неподходящее время. Твой организм уже подаёт сигналы - учащённое сердцебиение, проблемы со сном или тревога. <br><br>✨ <strong>Что делать:</strong> Попробуй сократить до 1 чашки в день, не пей после 16:00 и никогда - на голодный желудок. Энергетики лучше вообще исключить. Твой организм скажет спасибо!';
+            } 
+            else if (total >= 4) {
+                resultClass = 'result-mid';
+                message = '🟡 <strong>Средний риск.</strong> У тебя есть некоторые вредные привычки. Возможно, ты пьёшь кофе слишком поздно или на голодный желудок, а может быть, пьёшь его чаще, чем нужно. <br><br>📌 <strong>Что делать:</strong> Почитай ещё раз раздел «Когда нельзя пить кофе» на этой странице. Попробуй заменить вечерний кофе на зелёный чай или воду с лимоном.';
+            }
+            else {
+                resultClass = 'result-good';
+                message = '🟢 <strong>Молодец! У тебя всё в порядке.</strong> Ты либо пьёшь кофе редко, либо соблюдаешь правила безопасности, либо не пьёшь его вообще. Твой организм не получает лишней нагрузки. <br><br>👍 <strong>Что делать:</strong> Так держать! И можешь поделиться этой страницей с друзьями, которые пьют кофе слишком часто - им это будет полезно.';
+            }
+
+            resultDiv.className = 'quiz-result ' + resultClass;
+            resultDiv.innerHTML = message;
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function resetQuiz() {
+            let radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => radio.checked = false);
+            
+            let resultDiv = document.getElementById('quizResult');
+            resultDiv.style.display = 'none';
+            resultDiv.innerHTML = '';
+            
+            document.querySelector('.quiz-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>
