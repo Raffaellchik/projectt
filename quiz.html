@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мини-тест — Веб-справочник</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Веб-справочник: языки программирования</h1>
+  <nav><a href="index.html">Главная</a><a href="frontend.html">Фронтенд</a><a href="backend.html">Бэкенд</a><a href="compare.html">Сравнение</a><a href="quiz.html" class="active">Мини-тест</a></nav>
+</header>
+<main>
+  <h2>Мини-тест</h2>
+  <p>Проверьте, что запомнили. В каждом вопросе один правильный ответ.</p>
+  <div class="panel"><form id="quiz"></form>
+    <button class="btn" id="check" type="button">Проверить</button>
+    <button class="btn" id="reset" type="button">Сбросить</button>
+    <p id="result"><b></b></p>
+  </div>
+</main>
+<footer>Индивидуальный проект «Языки программирования для веб-разработки»</footer>
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script>initQuiz();</script>
+</body>
+</html>

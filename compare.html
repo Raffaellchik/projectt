@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сравнение — Веб-справочник</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Веб-справочник: языки программирования</h1>
+  <nav><a href="index.html">Главная</a><a href="frontend.html">Фронтенд</a><a href="backend.html">Бэкенд</a><a href="compare.html" class="active">Сравнение</a><a href="quiz.html">Мини-тест</a></nav>
+</header>
+<main>
+  <h2>Сравнение языков</h2>
+  <p>Ищите язык по названию и фильтруйте таблицу. Клик по заголовку столбца сортирует строки.</p>
+  <div class="tools">
+    <input id="search" type="text" placeholder="Поиск...">
+    <select id="cat"><option value="all">Любое направление</option><option value="front">Фронтенд</option><option value="back">Бэкенд</option><option value="both">Фронтенд и бэкенд</option></select>
+    <select id="typing"><option value="all">Любая типизация</option><option>Динамическая</option><option>Статическая</option><option>—</option></select>
+  </div>
+  <table>
+    <thead><tr><th data-key="name">Язык</th><th data-key="category">Направление</th><th data-key="year">Год</th><th data-key="level">Порог входа</th><th data-key="typing">Типизация</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</main>
+<footer>Индивидуальный проект «Языки программирования для веб-разработки»</footer>
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script>initCompare();</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бэкенд — Веб-справочник</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Веб-справочник: языки программирования</h1>
+  <nav><a href="index.html">Главная</a><a href="frontend.html">Фронтенд</a><a href="backend.html" class="active">Бэкенд</a><a href="compare.html">Сравнение</a><a href="quiz.html">Мини-тест</a></nav>
+</header>
+<main>
+  <h2>Языки для бэкенда</h2>
+  <p>Бэкенд — это серверная часть сайта: работа с базой данных, обработка запросов, авторизация. Нажмите на название, чтобы раскрыть описание.</p>
+  <div class="tools">
+    <input id="search" type="text" placeholder="Поиск по языкам...">
+    <select id="sort"><option value="none">Без сортировки</option><option value="name">По названию</option><option value="year">По году появления</option></select>
+    <select id="level"><option value="all">Любой порог входа</option><option>Низкий</option><option>Средний</option><option>Высокий</option></select>
+  </div>
+  <div id="cards"></div>
+</main>
+<footer>Индивидуальный проект «Языки программирования для веб-разработки»</footer>
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script>initCardsPage(['back','both']);</script>
+</body>
+</html>

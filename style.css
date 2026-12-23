@@ -1,0 +1,107 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5f9;
+  color: #222;
+  line-height: 1.5;
+}
+
+header {
+  background: #2d3a5a;
+  color: #fff;
+  padding: 14px 20px;
+}
+header h1 { margin: 0 0 8px; font-size: 22px; }
+nav a {
+  color: #cfd8f0;
+  text-decoration: none;
+  margin-right: 16px;
+  padding-bottom: 2px;
+}
+nav a:hover, nav a.active { color: #fff; border-bottom: 2px solid #ffc857; }
+
+main { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+h2 { color: #2d3a5a; }
+
+.panel {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+}
+
+.tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.tools input, .tools select {
+  padding: 8px 10px;
+  border: 1px solid #aab;
+  border-radius: 6px;
+  font-size: 15px;
+}
+.tools input { flex: 1; min-width: 200px; }
+
+/* раскрывающиеся карточки */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  overflow: hidden;
+}
+.card-head {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: none;
+  padding: 14px 18px;
+  font-size: 17px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card-head:hover { background: #eef2fb; }
+.card-head .tag {
+  font-size: 12px;
+  background: #ffc857;
+  color: #333;
+  border-radius: 10px;
+  padding: 2px 10px;
+  margin-left: 10px;
+}
+.card-body { display: none; padding: 0 18px 14px; }
+.card.open .card-body { display: block; }
+.card.open .arrow { transform: rotate(180deg); }
+.arrow { transition: transform .2s; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #d5d9e4; padding: 8px 10px; text-align: left; }
+th { background: #2d3a5a; color: #fff; cursor: pointer; }
+tr:nth-child(even) td { background: #f6f8fc; }
+
+.empty { color: #777; padding: 12px; }
+
+.btn {
+  background: #2d3a5a;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.btn:hover { background: #3f5088; }
+
+.question { margin-bottom: 18px; }
+.question label { display: block; margin: 4px 0; cursor: pointer; }
+.right { color: #1b7f3b; font-weight: bold; }
+.wrong { color: #c0392b; font-weight: bold; }
+
+footer { text-align: center; color: #777; padding: 20px; font-size: 14px; }
+
+@media (max-width: 600px) {
+  th, td { padding: 6px; font-size: 14px; }
+  header h1 { font-size: 18px; }
+}
